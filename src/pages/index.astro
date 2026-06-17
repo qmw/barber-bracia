@@ -1,0 +1,684 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const navLinks = [
+  { href: '#o-nas', label: 'O nas' },
+  { href: '#uslugi', label: 'Usługi' },
+  { href: '#cennik', label: 'Cennik' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#zespol', label: 'Zespół' },
+  { href: '#rezerwacja', label: 'Rezerwacja' },
+];
+
+const services = [
+  {
+    icon: '✂',
+    title: 'Strzyżenie Męskie',
+    desc: 'Klasyczne lub nowoczesne strzyżenie dopasowane do kształtu głowy i stylu życia. Wykończone nożyczkami lub maszynką.',
+    price: 'od 70 zł',
+  },
+  {
+    icon: '⚔',
+    title: 'Modelowanie Brody',
+    desc: 'Precyzyjne kształtowanie, przycinanie i stylizacja brody. Z użyciem naturalnych olejków i balsamu.',
+    price: 'od 50 zł',
+  },
+  {
+    icon: '◈',
+    title: 'Gorący Ręcznik + Golenie',
+    desc: 'Tradycyjne golenie brzytwą. Rozgrzany ręcznik otwiera pory, żel do golenia i masaż po zabiegu.',
+    price: 'od 90 zł',
+  },
+  {
+    icon: '♦',
+    title: 'Pakiet Ojciec + Syn',
+    desc: 'Strzyżenie dla taty i syna (do 12 lat). Wspólna wizyta, niezapomniane chwile i zniżka na dwójkę.',
+    price: '120 zł',
+  },
+];
+
+const pricelist = [
+  { service: 'Strzyżenie klasyczne', price: '70 zł' },
+  { service: 'Strzyżenie + stylizacja', price: '90 zł' },
+  { service: 'Fade / undercut', price: '85 zł' },
+  { service: 'Modelowanie brody', price: '50 zł' },
+  { service: 'Strzyżenie + broda', price: '110 zł' },
+  { service: 'Golenie brzytwą (gorący ręcznik)', price: '90 zł' },
+  { service: 'Komplet: strzyżenie + golenie', price: '150 zł' },
+  { service: 'Pakiet Ojciec + Syn', price: '120 zł' },
+  { service: 'Strzyżenie dziecięce (do 12 lat)', price: '55 zł' },
+  { service: 'Koloryzacja / rozjaśnianie', price: 'od 150 zł' },
+];
+
+const gallery = [
+  { id: '1484515999734-3780be7cfdc8', alt: 'Barber przy pracy — strzyżenie' },
+  { id: '1503951914875-452162b0f3f1', alt: 'Klasyczne golenie brzytwą' },
+  { id: '1599351431613-d0a0ccf3f3a0', alt: 'Stylizacja brody' },
+  { id: '1621605815971-536f19ef3b12', alt: 'Wnętrze barber shopu' },
+  { id: '1605497788044-5a32c7078486', alt: 'Narzędzia barberskie' },
+  { id: '1585747860715-2ba37e788b70', alt: 'Gotowe strzyżenie — fade' },
+];
+
+const team = [
+  {
+    name: 'Marek Bracia',
+    role: 'Master Barber & Założyciel',
+    since: 'od 2009',
+    photo: '1472099645785-5658abf4ff4e',
+    desc: 'Ponad 15 lat doświadczenia. Specjalista od klasycznych cięć i precyzyjnego golenia brzytwą.',
+  },
+  {
+    name: 'Piotr Bracia',
+    role: 'Senior Barber',
+    since: 'od 2014',
+    photo: '1507003211169-0a1dd7228f2d',
+    desc: 'Mistrz fade\'ów i nowoczesnych stylizacji. Uczył się w Londynie i Berlinie.',
+  },
+  {
+    name: 'Tomasz Wiśniewski',
+    role: 'Barber',
+    since: 'od 2019',
+    photo: '1500648767791-00dcc994a43e',
+    desc: 'Ekspert od pielęgnacji brody i włosów gęstych i kędzierzawych. Cierpliwy, dokładny.',
+  },
+];
+
+const hours = [
+  { day: 'Poniedziałek', time: '10:00 – 19:00' },
+  { day: 'Wtorek', time: '10:00 – 19:00' },
+  { day: 'Środa', time: '10:00 – 19:00' },
+  { day: 'Czwartek', time: '10:00 – 20:00' },
+  { day: 'Piątek', time: '10:00 – 20:00' },
+  { day: 'Sobota', time: '09:00 – 17:00' },
+  { day: 'Niedziela', time: 'Zamknięte' },
+];
+---
+
+<Layout>
+  <!-- ═══════════════════════════════════════════
+       NAWIGACJA
+  ═══════════════════════════════════════════ -->
+  <header
+    id="nav"
+    class="fixed left-0 right-0 z-50 transition-all duration-300"
+    style="background: transparent;"
+  >
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#" class="flex flex-col leading-none group">
+        <span
+          style="font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-cream);"
+        >Barber</span>
+        <span
+          style="font-family: var(--font-display); font-weight: 400; font-size: 0.9rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--color-brass);"
+        >Bracia</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-8">
+        {navLinks.map(l => (
+          <a
+            href={l.href}
+            style="font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-cream); text-decoration: none; transition: color 0.2s;"
+            onmouseover="this.style.color='var(--color-brass)'"
+            onmouseout="this.style.color='var(--color-cream)'"
+          >{l.label}</a>
+        ))}
+        <a href="#rezerwacja" class="btn-primary" style="font-size:0.75rem; padding: 0.6rem 1.4rem;">
+          Rezerwuj
+        </a>
+      </nav>
+
+      <!-- Burger -->
+      <button
+        id="burger"
+        aria-label="Menu"
+        class="lg:hidden flex flex-col gap-1.5 p-2"
+        style="cursor:pointer; background:none; border:none;"
+      >
+        <span style="display:block; width:1.5rem; height:2px; background:var(--color-cream);"></span>
+        <span style="display:block; width:1.5rem; height:2px; background:var(--color-cream);"></span>
+        <span style="display:block; width:1rem; height:2px; background:var(--color-brass);"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div
+      id="mobile-menu"
+      class="hidden lg:hidden"
+      style="background: var(--color-graphite-deep); border-top: 1px solid rgba(176,141,87,0.2);"
+    >
+      <div class="flex flex-col py-4">
+        {navLinks.map(l => (
+          <a
+            href={l.href}
+            style="font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-cream); text-decoration: none; padding: 0.85rem 1.5rem; border-bottom: 1px solid rgba(176,141,87,0.08);"
+          >{l.label}</a>
+        ))}
+        <div class="px-6 pt-4 pb-2">
+          <a href="#rezerwacja" class="btn-primary" style="display:block; text-align:center;">Rezerwuj wizytę</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <style>
+    #nav.scrolled {
+      background: color-mix(in srgb, #1a1715 94%, transparent) !important;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(176,141,87,0.2);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+  </style>
+
+  <main>
+    <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════ -->
+    <section
+      id="home"
+      class="relative min-h-screen flex items-center"
+      style="background: var(--color-graphite-deep);"
+    >
+      <!-- Background image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1600&q=80"
+          alt="Barber shop wnętrze"
+          class="w-full h-full object-cover"
+          style="opacity: 0.35;"
+        />
+        <!-- Gradient overlay -->
+        <div
+          class="absolute inset-0"
+          style="background: linear-gradient(135deg, rgba(26,23,21,0.92) 0%, rgba(26,23,21,0.6) 50%, rgba(140,47,47,0.3) 100%);"
+        ></div>
+        <!-- Bottom fade -->
+        <div
+          class="absolute bottom-0 left-0 right-0 h-32"
+          style="background: linear-gradient(to bottom, transparent, var(--color-graphite));"
+        ></div>
+      </div>
+
+      <!-- Decorative vertical text -->
+      <div
+        class="absolute right-8 top-1/2 hidden xl:flex flex-col items-center gap-2"
+        style="transform: translateY(-50%) rotate(90deg); transform-origin: center; z-index:10;"
+      >
+        <span style="font-family:var(--font-display); font-size:0.6rem; letter-spacing:0.3em; color:var(--color-brass); text-transform:uppercase;">Tradycja od 2009</span>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 py-32 pt-48">
+        <div class="max-w-2xl">
+          <p class="section-label mb-4 reveal">Warszawa · Praga-Północ</p>
+          <h1
+            class="heading-display mb-6 reveal delay-100"
+            style="font-size: clamp(2.8rem, 7vw, 5.5rem); color: var(--color-cream);"
+          >
+            Gdzie<br />
+            <span style="color: var(--color-brass);">rzemiosło</span><br />
+            spotyka styl
+          </h1>
+          <p
+            class="reveal delay-200"
+            style="font-size: 1.05rem; color: rgba(236,228,214,0.75); font-weight: 300; line-height: 1.7; max-width: 38rem; margin-bottom: 2.5rem;"
+          >
+            Klasyczny barber shop w sercu Pragi. Strzyżenie, golenie brzytwą,
+            modelowanie brody — wykonane z pasją i dokładnością, którą pamiętają
+            dziadkowie.
+          </p>
+          <div class="flex flex-wrap gap-4 reveal delay-300">
+            <a href="#rezerwacja" class="btn-primary">Rezerwuj wizytę</a>
+            <a href="#uslugi" class="btn-outline">Nasze usługi</a>
+          </div>
+
+          <!-- Stats -->
+          <div class="flex gap-8 mt-12 reveal delay-400">
+            {[
+              { n: '15+', label: 'lat doświadczenia' },
+              { n: '3', label: 'mistrzów barberów' },
+              { n: '5000+', label: 'zadowolonych klientów' },
+            ].map(s => (
+              <div>
+                <div style="font-family:var(--font-display); font-size:1.75rem; font-weight:700; color:var(--color-brass);">{s.n}</div>
+                <div style="font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color: rgba(236,228,214,0.5);">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div
+        class="absolute bottom-8 left-1/2"
+        style="transform:translateX(-50%); z-index:10; display:flex; flex-direction:column; align-items:center; gap:0.5rem; opacity:0.5;"
+      >
+        <span style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--color-cream);">Scrolluj</span>
+        <div style="width:1px; height:2rem; background:linear-gradient(to bottom, var(--color-brass), transparent);"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         O NAS
+    ═══════════════════════════════════════════ -->
+    <section id="o-nas" style="background: var(--color-graphite); padding: 6rem 0;">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <!-- Image side -->
+          <div class="reveal-left relative">
+            <img
+              src="https://images.unsplash.com/photo-1621605815971-536f19ef3b12?auto=format&fit=crop&w=800&q=80"
+              alt="Wnętrze Barber Bracia"
+              class="w-full object-cover"
+              style="height:500px; border: 1px solid rgba(176,141,87,0.2);"
+            />
+            <!-- Floating badge -->
+            <div
+              class="absolute -bottom-6 -right-6 hidden md:flex flex-col items-center justify-center"
+              style="width:120px; height:120px; background:var(--color-burgundy); border:2px solid var(--color-brass); z-index:2;"
+            >
+              <span style="font-family:var(--font-display); font-size:1.6rem; font-weight:700; color:var(--color-cream);">15+</span>
+              <span style="font-family:var(--font-display); font-size:0.55rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--color-cream-dark); text-align:center; line-height:1.3;">lat<br/>tradycji</span>
+            </div>
+          </div>
+
+          <!-- Text side -->
+          <div class="reveal-right lg:pl-8">
+            <p class="section-label mb-3">Nasza historia</p>
+            <h2 class="heading-display mb-6" style="font-size: clamp(2rem, 4vw, 3rem); color: var(--color-cream);">
+              Dwie pasje.<br />
+              <span style="color:var(--color-brass);">Jedno rzemiosło.</span>
+            </h2>
+            <div class="brass-line mb-6"></div>
+            <p style="color:rgba(236,228,214,0.75); line-height:1.8; margin-bottom:1.25rem; font-weight:300;">
+              Barber Bracia to historia dwóch braci — Marka i Piotra — którzy w 2009 roku
+              postanowili ożywić tradycję klasycznego zakładu fryzjerskiego. Zamiast
+              nowoczesnych salonów, wybrali klimat starego barber shopu: skóra,
+              drewno, mosiądz i zapach wody po goleniu.
+            </p>
+            <p style="color:rgba(236,228,214,0.75); line-height:1.8; margin-bottom:2rem; font-weight:300;">
+              Dziś, przy ulicy Ząbkowskiej 22 na Pradze, przyjmujemy kolejne pokolenie
+              klientów. Każda wizyta to rytuał — nie pośpiech. Każde strzyżenie to
+              rozmowa, precyzja i szacunek do rzemiosła.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 mb-8">
+              {[
+                { label: 'Rzemiosło', desc: 'Sprawdzone techniki' },
+                { label: 'Rytuał', desc: 'Czas tylko dla Ciebie' },
+                { label: 'Jakość', desc: 'Najlepsze produkty' },
+                { label: 'Tradycja', desc: 'Od 2009 roku' },
+              ].map(v => (
+                <div style="padding:1rem; border-left:2px solid var(--color-brass);">
+                  <div style="font-family:var(--font-display); font-size:0.85rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--color-cream); margin-bottom:0.2rem;">{v.label}</div>
+                  <div style="font-size:0.8rem; color:var(--color-muted);">{v.desc}</div>
+                </div>
+              ))}
+            </div>
+
+            <a href="#rezerwacja" class="btn-primary">Zarezerwuj miejsce</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         USŁUGI
+    ═══════════════════════════════════════════ -->
+    <section
+      id="uslugi"
+      style="padding: 6rem 0; background: var(--color-graphite-deep);"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+        <!-- Header -->
+        <div class="text-center mb-14 reveal">
+          <p class="section-label mb-3">Co robimy</p>
+          <h2 class="heading-display mb-4" style="font-size: clamp(2rem, 4vw, 3rem); color:var(--color-cream);">
+            Nasze <span style="color:var(--color-brass);">Usługi</span>
+          </h2>
+          <div class="brass-line mx-auto"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {services.map((s, i) => (
+            <div class={`service-card p-8 reveal delay-${(i+1)*100}`}>
+              <div
+                style={`font-size:2rem; margin-bottom:1.25rem; color:var(--color-brass); font-family:var(--font-display);`}
+              >{s.icon}</div>
+              <h3
+                style="font-family:var(--font-display); font-size:1.1rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--color-cream); margin-bottom:0.75rem;"
+              >{s.title}</h3>
+              <p style="font-size:0.875rem; color:rgba(236,228,214,0.65); line-height:1.7; font-weight:300; margin-bottom:1.5rem;">{s.desc}</p>
+              <div class="price-tag">{s.price}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CENNIK
+    ═══════════════════════════════════════════ -->
+    <section id="cennik" style="padding: 6rem 0; background: var(--color-graphite);">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <p class="section-label mb-3">Transparentność</p>
+          <h2 class="heading-display mb-4" style="font-size: clamp(2rem, 4vw, 3rem); color:var(--color-cream);">
+            Cennik
+          </h2>
+          <div class="brass-line mx-auto mb-4"></div>
+          <p style="color:rgba(236,228,214,0.6); font-size:0.9rem;">Ceny zawierają materiały i produkty do stylizacji po zabiegu.</p>
+        </div>
+
+        <div
+          class="reveal"
+          style="border: 1px solid rgba(176,141,87,0.2); background: var(--color-smoke);"
+        >
+          {pricelist.map((item, i) => (
+            <div
+              style={`display:flex; justify-content:space-between; align-items:center; padding:1rem 1.5rem; ${i < pricelist.length-1 ? 'border-bottom:1px solid rgba(176,141,87,0.1);' : ''} transition: background 0.2s;`}
+              onmouseover="this.style.background='rgba(176,141,87,0.06)'"
+              onmouseout="this.style.background=''"
+            >
+              <span style="font-size:0.95rem; color:var(--color-cream); font-weight:400;">{item.service}</span>
+              <span class="price-tag" style="font-size:1.1rem;">{item.price}</span>
+            </div>
+          ))}
+        </div>
+
+        <p class="text-center mt-6 reveal" style="font-size:0.8rem; color:var(--color-muted);">
+          * Ostateczna cena może się różnić w zależności od długości włosów i złożoności usługi.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         GALERIA
+    ═══════════════════════════════════════════ -->
+    <section id="galeria" style="padding: 6rem 0; background: var(--color-graphite-deep);">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <p class="section-label mb-3">Nasza praca</p>
+          <h2 class="heading-display mb-4" style="font-size: clamp(2rem, 4vw, 3rem); color:var(--color-cream);">
+            Galeria
+          </h2>
+          <div class="brass-line mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+          {gallery.map((g, i) => (
+            <div class={`gallery-item reveal delay-${Math.min((i+1)*100, 400)} ${i === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+              style={`background:var(--color-smoke); ${i===0 ? 'aspect-ratio:auto;' : 'aspect-ratio:1;'}`}
+            >
+              <img
+                src={`https://images.unsplash.com/photo-${g.id}?auto=format&fit=crop&w=800&q=80`}
+                alt={g.alt}
+                class="w-full h-full object-cover"
+                style={i===0 ? 'height:100%; min-height:300px;' : ''}
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         ZESPÓŁ
+    ═══════════════════════════════════════════ -->
+    <section id="zespol" style="padding: 6rem 0; background: var(--color-graphite);">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <p class="section-label mb-3">Mistrzowie rzemiosła</p>
+          <h2 class="heading-display mb-4" style="font-size: clamp(2rem, 4vw, 3rem); color:var(--color-cream);">
+            Nasz <span style="color:var(--color-brass);">Zespół</span>
+          </h2>
+          <div class="brass-line mx-auto"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          {team.map((member, i) => (
+            <div class={`barber-card reveal delay-${(i+1)*100}`}>
+              <div class="overflow-hidden" style="height:280px; background:var(--color-smoke);">
+                <img
+                  src={`https://images.unsplash.com/photo-${member.photo}?auto=format&fit=crop&w=600&q=80`}
+                  alt={member.name}
+                  class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="p-6">
+                <div style="font-family:var(--font-display); font-size:1.2rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--color-cream); margin-bottom:0.25rem;">{member.name}</div>
+                <div style="font-size:0.8rem; color:var(--color-brass); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.2rem;">{member.role}</div>
+                <div style="font-size:0.75rem; color:var(--color-muted); margin-bottom:1rem;">{member.since}</div>
+                <p style="font-size:0.875rem; color:rgba(236,228,214,0.65); line-height:1.7; font-weight:300;">{member.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CTA BANNER
+    ═══════════════════════════════════════════ -->
+    <section
+      class="reveal"
+      style="position:relative; padding:5rem 0; background:var(--color-burgundy); overflow:hidden;"
+    >
+      <!-- Texture bg -->
+      <div
+        style="position:absolute; inset:0; opacity:0.08; background-image:repeating-linear-gradient(45deg, #000 0, #000 1px, transparent 0, transparent 50%); background-size:8px 8px;"
+      ></div>
+      <div class="relative max-w-4xl mx-auto px-6 text-center">
+        <p class="section-label mb-4" style="color:rgba(236,228,214,0.7);">Nie czekaj</p>
+        <h2
+          class="heading-display mb-6"
+          style="font-size:clamp(2rem,5vw,3.5rem); color:var(--color-cream);"
+        >
+          Zarezerwuj swój fotel
+        </h2>
+        <p style="color:rgba(236,228,214,0.8); font-size:1rem; font-weight:300; margin-bottom:2rem; max-width:32rem; margin-left:auto; margin-right:auto;">
+          Kilka sekund rezerwacji. Kilkadziesiąt minut, które zmienią Twój wygląd.
+        </p>
+        <a href="#rezerwacja" class="btn-outline">Umów się teraz</a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         REZERWACJA + GODZINY + MAPA
+    ═══════════════════════════════════════════ -->
+    <section id="rezerwacja" style="padding: 6rem 0; background: var(--color-graphite-deep);">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+          <p class="section-label mb-3">Umów się</p>
+          <h2 class="heading-display mb-4" style="font-size: clamp(2rem, 4vw, 3rem); color:var(--color-cream);">
+            Rezerwacja
+          </h2>
+          <div class="brass-line mx-auto"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-10">
+          <!-- Form -->
+          <div class="lg:col-span-2 reveal-left">
+            <form id="booking-form" style="display:flex; flex-direction:column; gap:1.25rem;">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:0.5rem; font-family:var(--font-display);">Imię i nazwisko</label>
+                  <input type="text" class="form-input" placeholder="Jan Kowalski" required />
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:0.5rem; font-family:var(--font-display);">Telefon</label>
+                  <input type="tel" class="form-input" placeholder="+48 500 000 000" required />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:0.5rem; font-family:var(--font-display);">Data</label>
+                  <input type="date" class="form-input" required />
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:0.5rem; font-family:var(--font-display);">Godzina</label>
+                  <select class="form-input" required>
+                    <option value="" disabled selected>Wybierz godzinę</option>
+                    {['10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30','17:00','17:30','18:00','18:30'].map(h => (
+                      <option value={h}>{h}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:0.5rem; font-family:var(--font-display);">Usługa</label>
+                <select class="form-input" required>
+                  <option value="" disabled selected>Wybierz usługę</option>
+                  {pricelist.map(p => <option value={p.service}>{p.service}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:0.5rem; font-family:var(--font-display);">Barber (opcjonalnie)</label>
+                <select class="form-input">
+                  <option value="">Dowolny barber</option>
+                  {team.map(t => <option value={t.name}>{t.name}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style="display:block; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:0.5rem; font-family:var(--font-display);">Uwagi</label>
+                <textarea class="form-input" rows="3" placeholder="Dodatkowe życzenia lub informacje..."></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn-primary"
+                style="font-size:0.85rem; cursor:pointer; border:none; width:fit-content;"
+              >
+                Wyślij rezerwację
+              </button>
+            </form>
+          </div>
+
+          <!-- Sidebar: hours + contact -->
+          <div class="reveal-right flex flex-col gap-8">
+            <!-- Hours -->
+            <div style="background:var(--color-smoke); border:1px solid rgba(176,141,87,0.15); padding:1.5rem;">
+              <h3
+                style="font-family:var(--font-display); font-size:1rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:1.25rem;"
+              >Godziny otwarcia</h3>
+              {hours.map(h => (
+                <div style={`display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid rgba(176,141,87,0.08); font-size:0.85rem; ${h.day==='Niedziela' ? 'color:var(--color-muted);' : 'color:var(--color-cream);'}`}>
+                  <span>{h.day}</span>
+                  <span style={h.day==='Niedziela' ? 'color:var(--color-muted);' : 'color:var(--color-brass); font-family:var(--font-display); font-weight:500;'}>{h.time}</span>
+                </div>
+              ))}
+            </div>
+
+            <!-- Contact -->
+            <div style="background:var(--color-smoke); border:1px solid rgba(176,141,87,0.15); padding:1.5rem;">
+              <h3
+                style="font-family:var(--font-display); font-size:1rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-brass); margin-bottom:1.25rem;"
+              >Kontakt</h3>
+              {[
+                { icon: '📍', label: 'Adres', val: 'ul. Ząbkowska 22\n03-736 Warszawa' },
+                { icon: '📞', label: 'Telefon', val: '+48 22 510 89 34' },
+                { icon: '✉', label: 'E-mail', val: 'kontakt@barberbracia.pl' },
+              ].map(c => (
+                <div style="display:flex; gap:0.75rem; margin-bottom:1rem;">
+                  <span style="font-size:1rem; flex-shrink:0; margin-top:0.1rem;">{c.icon}</span>
+                  <div>
+                    <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--color-muted); margin-bottom:0.1rem; font-family:var(--font-display);">{c.label}</div>
+                    <div style="font-size:0.9rem; color:var(--color-cream); white-space:pre-line;">{c.val}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="mt-12 reveal" style="border:1px solid rgba(176,141,87,0.2); overflow:hidden;">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=21.0410%2C52.2490%2C21.0610%2C52.2590&amp;layer=mapnik&amp;marker=52.2540%2C21.0510"
+            width="100%"
+            height="350"
+            style="border:none; display:block; filter:grayscale(0.3) sepia(0.2);"
+            title="Lokalizacja Barber Bracia — ul. Ząbkowska 22, Warszawa"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer style="background: var(--color-graphite-deep); border-top: 1px solid rgba(176,141,87,0.2); padding: 4rem 0 2rem;">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-10 mb-10">
+        <!-- Brand -->
+        <div>
+          <div style="margin-bottom:1rem;">
+            <span style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--color-cream);">Barber</span><br/>
+            <span style="font-family:var(--font-display); font-size:1rem; font-weight:400; letter-spacing:0.25em; text-transform:uppercase; color:var(--color-brass);">Bracia</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--color-muted); line-height:1.7; font-weight:300; max-width:22rem;">
+            Klasyczny zakład fryzjerski w sercu Pragi. Rzemiosło, tradycja i styl od 2009 roku.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 style="font-family:var(--font-display); font-size:0.8rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-brass); margin-bottom:1rem;">Nawigacja</h4>
+          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.5rem;">
+            {navLinks.map(l => (
+              <li>
+                <a href={l.href} style="font-size:0.875rem; color:var(--color-muted); text-decoration:none; transition:color 0.2s;"
+                  onmouseover="this.style.color='var(--color-cream)'"
+                  onmouseout="this.style.color='var(--color-muted)'"
+                >{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 style="font-family:var(--font-display); font-size:0.8rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-brass); margin-bottom:1rem;">Kontakt</h4>
+          <div style="display:flex; flex-direction:column; gap:0.5rem; font-size:0.875rem; color:var(--color-muted);">
+            <span>ul. Ząbkowska 22, Warszawa</span>
+            <span>+48 22 510 89 34</span>
+            <span>kontakt@barberbracia.pl</span>
+          </div>
+          <div style="margin-top:1.25rem; display:flex; gap:0.75rem;">
+            {['FB', 'IG', 'YT'].map(s => (
+              <a
+                href="#"
+                style="width:2rem; height:2rem; display:flex; align-items:center; justify-content:center; border:1px solid rgba(176,141,87,0.3); font-family:var(--font-display); font-size:0.6rem; letter-spacing:0.05em; color:var(--color-muted); text-decoration:none; transition: all 0.2s;"
+                onmouseover="this.style.borderColor='var(--color-brass)'; this.style.color='var(--color-brass)'"
+                onmouseout="this.style.borderColor='rgba(176,141,87,0.3)'; this.style.color='var(--color-muted)'"
+              >{s}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="brass-line-full mb-6"></div>
+
+      <div class="flex flex-col md:flex-row md:justify-between items-center gap-3">
+        <p style="font-size:0.75rem; color:var(--color-muted);">
+          © 2024 Barber Bracia. Wszelkie prawa zastrzeżone.
+        </p>
+        <!-- Obowiązkowy credit -->
+        <p style="font-size:0.75rem; color:var(--color-muted); text-align:center;">
+          Przykładowa strona zrobiona przez{' '}
+          <a
+            href="https://stronainternetowa.biz"
+            target="_blank"
+            rel="noopener"
+            style="color:var(--color-brass); text-decoration:none; letter-spacing:0.05em; transition:color 0.2s;"
+            onmouseover="this.style.color='var(--color-brass-light)'"
+            onmouseout="this.style.color='var(--color-brass)'"
+          >stronainternetowa.biz</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>
