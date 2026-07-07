@@ -1,7 +1,7 @@
 # Barber Bracia
 
 Przykładowa strona wizytówka dla fikcyjnego klasycznego zakładu fryzjerskiego "Barber Bracia" w Warszawie.
-Wchodzi w skład portfolio stronainternetowa.biz.
+Wchodzi w skład portfolio 100strona.pl.
 
 ## Styl
 
